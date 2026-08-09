@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>张文盛 · 数据分析师 · 个人求职主页</title>
+<meta name="description" content="南京邮电大学应用统计学硕士研究生张文盛的个人求职主页，展示教育背景、实习经历、项目科研与专业技能，专注数据分析方向。" />
+<style>
+  :root {
+    --blue-900: #1e3a8a;
+    --blue-700: #1d4ed8;
+    --blue-600: #2563eb;
+    --blue-500: #3b82f6;
+    --blue-100: #dbeafe;
+    --blue-50:  #eff6ff;
+    --ink:      #0f172a;
+    --slate-700:#334155;
+    --slate-500:#64748b;
+    --slate-400:#94a3b8;
+    --line:     #e2e8f0;
+    --bg:       #ffffff;
+    --bg-soft:  #f8fafc;
+    --radius:   16px;
+    --shadow:   0 1px 3px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.05);
+    --shadow-lg:0 12px 40px rgba(37,99,235,.12);
+    --maxw:     1080px;
+    --font: "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- NAV ---------- */
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.82);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg,var(--blue-600),var(--blue-400,#60a5fa)); }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    padding: 8px 13px; border-radius: 9px; font-size: 14.5px; color: var(--slate-700);
+    transition: .2s; font-weight: 500;
+  }
+  .nav-links a:hover { background: var(--blue-50); color: var(--blue-700); }
+  .nav-toggle { display: none; background: none; border: 1px solid var(--line); border-radius: 9px; width: 40px; height: 40px; cursor: pointer; }
+  .nav-toggle span { display: block; width: 18px; height: 2px; background: var(--ink); margin: 3px auto; border-radius: 2px; transition: .25s; }
+
+  /* ---------- HERO + ABOUT (MERGED) ---------- */
+  .hero-about {
+    position: relative; overflow: hidden;
+    background: #ffffff;
+  }
+  .hero-about .wrap { position: relative; z-index: 1; }
+
+  /* ---------- SECTION DIVIDER ---------- */
+  .section-divider {
+    display: block; width: 100%; height: 44px; margin: 0;
+    opacity: .85; pointer-events: none; background: transparent;
+  }
+  .section-divider .shadow { stroke: #bfdbfe; stroke-width: 2; fill: none; }
+  .section-divider .dash  { stroke: #2563eb; stroke-width: 2; stroke-dasharray: 4 6; fill: none; }
+
+  .ha-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    align-items: center; padding: 72px 0 68px;
+  }
+  .ha-left { max-width: 560px; }
+  .ha-greet { font-size: 60px; line-height: 1.1; font-weight: 800; color: var(--ink); letter-spacing: -.5px; margin: 0; }
+  .ha-greet .hi { color: var(--blue-600); }
+  .ha-sub {
+    display: inline-block; margin-top: 14px; font-size: 20px; font-weight: 700;
+    color: var(--blue-600); letter-spacing: .5px;
+  }
+  .ha-bio { margin-top: 16px; color: var(--slate-700); font-size: 15.5px; line-height: 1.85; }
+  .ha-bio strong { color: var(--blue-700); font-weight: 700; }
+
+  .ha-stats { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .stat-pill {
+    background: #fff; border: 1.5px solid var(--blue-100); color: var(--blue-700);
+    padding: 8px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    box-shadow: 0 2px 6px rgba(37,99,235,.08);
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .stat-pill:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(37,99,235,.12); border-color: var(--blue-200); }
+  .stat-pill b { font-size: 15px; margin-right: 5px; font-weight: 800; color: var(--blue-600); }
+
+  .ha-cta { margin-top: 26px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px;
+    border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: .2s; border: 1.5px solid transparent;
+  }
+  .btn-ghost { background: #fff; border-color: var(--blue-600); color: var(--blue-700); }
+  .btn-ghost:hover { background: var(--blue-50); transform: translateY(-2px); }
+  .btn-solid { background: var(--blue-600); color: #fff; }
+  .btn-solid:hover { background: var(--blue-700); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  .ha-right { display: grid; place-items: center; }
+  .portrait-frame {
+    position: relative; width: auto; height: auto;
+    /* no border/frame; the photo itself carries the blue outline */
+  }
+  .portrait {
+    max-height: 500px; width: auto; max-width: 100%;
+    display: block; filter: drop-shadow(0 16px 28px rgba(37,99,235,.18));
+  }
+
+  /* ---------- SECTION ---------- */
+  section { padding: 60px 0; }
+  .bg-white { background: #fff; }
+  .bg-soft  { background: var(--bg-soft); }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 30px; }
+  .sec-idx { font-size: 14px; font-weight: 700; color: var(--blue-600); font-variant-numeric: tabular-nums; }
+  .sec-head h2 { font-size: 26px; letter-spacing: .5px; }
+  .sec-head .en { color: var(--slate-400); font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ---------- EDUCATION (timeline) ---------- */
+  .edu { display: grid; gap: 18px; }
+  .edu-card { display: grid; grid-template-columns: 150px 1fr; gap: 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow); }
+  .edu-card .yr { color: var(--blue-700); font-weight: 700; font-size: 15px; }
+  .edu-card .sch { font-size: 18px; font-weight: 700; }
+  .edu-card .meta { color: var(--slate-500); font-size: 14px; margin: 4px 0 10px; }
+  .edu-card .meta b { color: var(--slate-700); }
+  .edu-card .courses { font-size: 14px; color: var(--slate-500); }
+  .tag { display: inline-block; background: var(--blue-50); color: var(--blue-700); border: 1px solid var(--blue-100); font-size: 12.5px; padding: 3px 10px; border-radius: 7px; margin: 4px 6px 0 0; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .skill-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+    box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .skill-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--blue-100); }
+  .skill-card .sc-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .skill-card .sc-icon {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--blue-50);
+    display: grid; place-items: center; flex: 0 0 auto;
+  }
+  .skill-card .sc-icon svg { width: 20px; height: 20px; stroke: var(--blue-600); fill: none; stroke-width: 2; }
+  .skill-card .sc-title { font-size: 17px; font-weight: 700; color: var(--ink); }
+  .skill-card .sc-body { font-size: 14.5px; color: var(--slate-600); line-height: 1.75; }
+  .skill-cert { margin-top: 22px; font-size: 14px; color: var(--slate-500); }
+
+  /* ---------- INTERNSHIP (HIGHLIGHT) ---------- */
+  .feature-flag {
+    display: inline-flex; align-items: center; gap: 7px; background: var(--blue-50);
+    border: 1px solid var(--blue-100); color: var(--blue-700); font-size: 13px; font-weight: 600;
+    padding: 5px 13px; border-radius: 999px; margin-bottom: 22px;
+  }
+  .feature-flag .star { color: #fbbf24; }
+  .intern-list { display: grid; gap: 20px; }
+  .intern-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px;
+    box-shadow: var(--shadow); transition: .2s;
+  }
+  .intern-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .intern-card .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .intern-card .co { font-size: 20px; font-weight: 700; color: var(--ink); }
+  .intern-card .pos { display: inline-block; margin-top: 4px; background: var(--blue-50); color: var(--blue-700); font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--blue-100); }
+  .intern-card .date { font-size: 14px; color: var(--slate-500); }
+  .intern-card ul { list-style: none; margin-top: 16px; display: grid; gap: 11px; }
+  .intern-card li { position: relative; padding-left: 26px; font-size: 14.5px; color: var(--slate-700); }
+  .intern-card li::before {
+    content: ""; position: absolute; left: 4px; top: 9px; width: 8px; height: 8px; border-radius: 50%;
+    background: #fbbf24; box-shadow: 0 0 0 4px rgba(251,191,36,.2);
+  }
+  .intern-card li b { color: var(--ink); }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+  .proj-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); transition: .2s; }
+  .proj-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .proj-card .cat { font-size: 12.5px; color: var(--blue-600); font-weight: 600; letter-spacing: .5px; }
+  .proj-card h3 { font-size: 18px; margin: 6px 0 12px; }
+  .proj-card .desc { font-size: 14.5px; color: var(--slate-500); margin-bottom: 14px; }
+  .proj-card h4 { font-size: 14px; color: var(--slate-700); margin: 12px 0 8px; }
+  .proj-card ul { list-style: none; display: grid; gap: 9px; }
+  .proj-card li { position: relative; padding-left: 22px; font-size: 14px; color: var(--slate-700); }
+  .proj-card li::before { content: "▹"; position: absolute; left: 0; color: var(--blue-500); }
+
+  /* ---------- CAMPUS ---------- */
+  .campus-list { display: grid; gap: 14px; }
+  .campus-item { display: grid; grid-template-columns: 130px 1fr; gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; box-shadow: var(--shadow); }
+  .campus-item .yr { color: var(--blue-700); font-weight: 700; font-size: 14px; }
+  .campus-item .role { font-weight: 700; font-size: 16px; }
+  .campus-item .org { color: var(--slate-500); font-size: 14px; margin: 2px 0 8px; }
+  .campus-item p { font-size: 14px; color: var(--slate-700); }
+  .honor-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+  /* ---------- AWARDS ---------- */
+  .award-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .award {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
+    display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow); transition: .2s;
+  }
+  .award:hover { border-color: var(--blue-100); transform: translateY(-2px); }
+  .award .medal { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 11px; background: var(--blue-50); display: grid; place-items: center; }
+  .award .medal svg { width: 20px; height: 20px; stroke: var(--blue-600); fill: none; stroke-width: 2; }
+  .award .t { font-size: 15px; font-weight: 600; }
+  .award .s { font-size: 12.5px; color: var(--slate-400); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-section { background: var(--bg-soft); }
+  .contact-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 36px; box-shadow: var(--shadow-lg); text-align: center; }
+  .contact-card h2 { font-size: 24px; margin-bottom: 8px; }
+  .contact-card p { color: var(--slate-500); margin-bottom: 22px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; max-width: 720px; margin: 0 auto; }
+  .contact-grid a, .contact-grid .ci {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px;
+    border: 1px solid var(--line); border-radius: 14px; transition: .2s; background: #fff;
+  }
+  .contact-grid a:hover { border-color: var(--blue-500); transform: translateY(-2px); }
+  .contact-grid .ci svg, .contact-grid a svg { width: 24px; height: 24px; stroke: var(--blue-600); fill: none; stroke-width: 2; }
+  .contact-grid .k { font-size: 13px; color: var(--slate-400); }
+  .contact-grid .v { font-size: 15px; font-weight: 600; color: var(--ink); word-break: break-all; }
+
+  footer { text-align: center; padding: 28px; color: var(--slate-400); font-size: 13px; border-top: 1px solid var(--line); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px) {
+    .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; padding: 10px 24px; gap: 2px; box-shadow: var(--shadow); }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: block; }
+    .ha-grid { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 44px; text-align: center; }
+    .ha-left { max-width: none; margin: 0 auto; }
+    .ha-greet { font-size: 40px; }
+    .ha-sub { font-size: 18px; }
+    .ha-stats, .ha-cta { justify-content: center; }
+    .ha-right { order: 2; }
+    .portrait { max-height: 420px; }
+    .section-divider { height: 36px; }
+    .skill-grid, .proj-grid { grid-template-columns: 1fr; }
+    .edu-card { grid-template-columns: 1fr; gap: 8px; }
+    .campus-item { grid-template-columns: 1fr; gap: 6px; }
+    .award-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .sec-head h2 { font-size: 22px; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 16px; }
+    .ha-greet { font-size: 32px; }
+    .ha-cta { flex-direction: column; align-items: stretch; }
+    .ha-cta .btn { justify-content: center; }
+    .portrait { max-height: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="dot"></span>张文盛</div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">关于</a>
+      <a href="#education">教育背景</a>
+      <a href="#internship">实习经历</a>
+      <a href="#projects">项目经历</a>
+      <a href="#campus">校园经历</a>
+      <a href="#skills">专业技能</a>
+      <a href="#awards">获奖证书</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO + ABOUT (MERGED) -->
+<section id="about" class="hero-about">
+  <div class="wrap">
+    <div class="ha-grid">
+      <div class="ha-left">
+        <h1 class="ha-greet"><span class="hi">Hi,</span> 我是张文盛</h1>
+        <span class="ha-sub">Data Analyst · 数据分析师</span>
+        <p class="ha-bio"><strong>南京邮电大学（双一流）应用统计学硕士研究生</strong>，具备扎实的统计学理论基础与数理分析能力，拥有 <strong>T3 出行、孩子王</strong> 的数据分析与策略分析实习经历，覆盖出行、零售两大业务场景。</p>
+        <p class="ha-bio" style="margin-top:12px;">明确<strong>数据提取、清洗、多维分析与可视化输出</strong>的完整分析链路，能够针对业务问题开展深度专项分析，独立搭建<strong>业务监控看板</strong>、梳理<strong>核心指标体系</strong>，输出可落地的策略建议，支撑业务决策与优化。</p>
+        <p class="ha-bio" style="margin-top:12px;">职业发展方向聚焦 <strong>数据分析、经营策略分析</strong> 及相关运营岗位，希望以数据分析能力赋能业务增长，在实战中持续深耕、共同成长。</p>
+        <div class="ha-stats">
+          <span class="stat-pill"><b>3.8</b>本/硕 GPA</span>
+          <span class="stat-pill"><b>2</b>段数据分析实习</span>
+          <span class="stat-pill"><b>江苏省优秀学生干部</b></span>
+        </div>
+      </div>
+      <div class="ha-right">
+        <div class="portrait-frame">
+          <img class="portrait" src="assets/photo_outlined.png" alt="张文盛" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 过渡分隔线 -->
+<svg class="section-divider" viewBox="0 0 1080 56" preserveAspectRatio="none" aria-hidden="true">
+  <path class="shadow" d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+  <path class="dash"  d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+</svg>
+
+<!-- EDUCATION -->
+<section id="education" class="bg-soft">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-idx">01</span><h2>教育背景</h2><span class="en">Education</span></div>
+    <div class="edu">
+      <div class="edu-card">
+        <div class="yr">2024 — 至今</div>
+        <div>
+          <div class="sch">南京邮电大学 <span class="tag">双一流</span></div>
+          <div class="meta"><b>应用统计学 · 硕士研究生</b>　|　GPA 3.8（专业前 20%）</div>
+          <div style="font-size:14px;color:var(--slate-700);margin-bottom:10px;">优秀学生干部 · 研究生奖学金</div>
+          <div class="courses">主修课程：数据库语言 MySQL、机器学习与模式识别、Matlab、多元统计、回归分析</div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="yr">2020 — 2024</div>
+        <div>
+          <div class="sch">江苏科技大学</div>
+          <div class="meta"><b>应用统计学 · 本科</b>　|　GPA 3.8（专业前 15%）</div>
+          <div style="font-size:14px;color:var(--slate-700);margin-bottom:10px;">江苏省优秀学生干部 · 人民奖学金（3 次）· 校三好学生 · 校优秀毕业生</div>
+          <div class="courses">主修课程：数学分析、高等代数、概率论、Python、时间序列分析、多元统计分析</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 过渡分隔线 -->
+<svg class="section-divider" viewBox="0 0 1080 56" preserveAspectRatio="none" aria-hidden="true">
+  <path class="shadow" d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+  <path class="dash"  d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+</svg>
+
+<!-- INTERNSHIP (HIGHLIGHT) -->
+<section id="internship" class="bg-white">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-idx">02</span><h2>实习经历</h2><span class="en">Internship · Highlight</span></div>
+    <div class="feature-flag"><span class="star">★</span> 核心竞争力 · 两段数据分析师全职实习</div>
+    <div class="intern-list">
+
+      <div class="intern-card">
+        <div class="top">
+          <div>
+            <div class="co">T3 出行（城市策略中台）</div>
+            <span class="pos">数据分析师</span>
+          </div>
+          <div class="date">2026.02 — 2026.07</div>
+        </div>
+        <ul>
+          <li><b>数据提取：</b>日常需求、运力、财务数据 MySQL 取数，维护 Excel 看板日常更新，分城市监控日常指标。</li>
+          <li><b>数据可视化：</b>观远平台搭建 5 个日常业务看板并维护，熟练使用可视化软件满足业务需求。</li>
+          <li><b>数据分析周报：</b>以周为单位，分需求、运力、利润等维度分析，监控目标利润达成并向下拆析业务问题，为运营分城市调整策略提供数据支撑。</li>
+          <li><b>专项数据分析：</b>针对节假日等高需求时段做专项分析，为运营同事调整策略与复盘提供数据支持。</li>
+          <li><b>分层策略分析：</b>学习不同城市、人群奖励梯度配置逻辑，调整司机端 / 乘客端运营策略。</li>
+        </ul>
+      </div>
+
+      <div class="intern-card">
+        <div class="top">
+          <div>
+            <div class="co">孩子王（商品企划）</div>
+            <span class="pos">数据分析师</span>
+          </div>
+          <div class="date">2025.11 — 2026.02</div>
+        </div>
+        <ul>
+          <li><b>数据提取与分析：</b>独立完成 50+ 次销售数据提取，按品牌、季度、波段、大类等维度分析，计算售罄率、资金回笼率等指标并建透视表动态监控。</li>
+          <li><b>数据看板与可视化：</b>搭建覆盖销售额、售罄率、资金回笼率等关键指标的动态看板，可实时更新，为下季度决策提供可视化支撑。</li>
+          <li><b>流程效率优化：</b>运用 Python 开发自动化脚本，处理重复性数据与图片需求，提升日常工作效。</li>
+          <li><b>业务效率优化：</b>理清补货配货业务逻辑，建立 Excel 模板配合嵌套 IF 函数自动判别库存并匹配货舱，提升配货补货效率。</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 过渡分隔线 -->
+<svg class="section-divider" viewBox="0 0 1080 56" preserveAspectRatio="none" aria-hidden="true">
+  <path class="shadow" d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+  <path class="dash"  d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+</svg>
+
+<!-- PROJECTS -->
+<section id="projects" class="bg-soft">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-idx">03</span><h2>项目与科研经历</h2><span class="en">Projects</span></div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="cat">数据分析项目</div>
+        <h3>基于百万电商用户的 1 亿条行为数据分析</h3>
+        <p class="desc">面对海量淘宝用户行为信息，从多维研究用户行为过程，结合 Tableau 可视化，为商家区分用户与产品类别、辅助决策提供依据。</p>
+        <h4>项目职责</h4>
+        <ul>
+          <li>数据清洗与验证：利用 MySQL 清洗、去重、检查异常值。</li>
+          <li>数据分析与可视化：从获客、留存、时间序列、转化率、行为路径分析用户，构建 RFM 模型揭示客户价值结构。</li>
+          <li>从热度分类与转化率分析商品价值，并通过 Tableau 完成可视化。</li>
+        </ul>
+      </div>
+      <div class="proj-card">
+        <div class="cat">业务归因分析</div>
+        <h3>常州市 5 月收入额下降归因数据分析</h3>
+        <p class="desc">T3 出行业务常州市 5 月收入规模同比 4 月下降 5.7%，降幅在同类型城市中偏高，通过漏斗拆析定位下降原因。</p>
+        <h4>项目职责</h4>
+        <ul>
+          <li>整体分析：收入受需求侧（完单 -3.7%）与供给侧（司机在线时长 +2.1%）两端影响，初步定位问题在需求侧。</li>
+          <li>需求侧分析：分渠道、里程、业务线拆解完单降幅，三部分均存在调整空间。</li>
+          <li>运力侧分析：横向对比其余城市，分司机类型给出结论与建议。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 过渡分隔线 -->
+<svg class="section-divider" viewBox="0 0 1080 56" preserveAspectRatio="none" aria-hidden="true">
+  <path class="shadow" d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+  <path class="dash"  d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+</svg>
+
+<!-- CAMPUS -->
+<section id="campus" class="bg-white">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-idx">04</span><h2>校园经历</h2><span class="en">Campus</span></div>
+    <div class="campus-list">
+      <div class="campus-item">
+        <div class="yr">2025.09 — 至今</div>
+        <div>
+          <div class="role">研究生会执行主席</div>
+          <div class="org">南京邮电大学理学院</div>
+          <p>安排研究生会相关事务，维护研究生权益，开展学术讲座，辅助辅导员开展日常工作。</p>
+        </div>
+      </div>
+      <div class="campus-item">
+        <div class="yr">2022.09 — 2023.09</div>
+        <div>
+          <div class="role">学生会执行主席</div>
+          <div class="org">江苏科技大学理学院</div>
+          <p>统筹学生会事务，策划举办活动，对接校学生会，建设学生组织队伍，举办协办活动 100 余项。</p>
+        </div>
+      </div>
+      <div class="campus-item">
+        <div class="yr">其他经历</div>
+        <div>
+          <div class="role">多元学生职务</div>
+          <div class="org">社团与班级</div>
+          <p>江苏科技大学五星级社团街舞社社长、理学院学长导师、团支书、南京邮电大学校研究生会部长。</p>
+          <div class="honor-row">
+            <span class="tag">江苏省优秀学生干部</span>
+            <span class="tag">镇江市暑期社会实践先进个人</span>
+            <span class="tag">优秀共青团员</span>
+            <span class="tag">优秀志愿者</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 过渡分隔线 -->
+<svg class="section-divider" viewBox="0 0 1080 56" preserveAspectRatio="none" aria-hidden="true">
+  <path class="shadow" d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+  <path class="dash"  d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+</svg>
+
+<!-- SKILLS -->
+<section id="skills" class="bg-soft">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-idx">05</span><h2>专业技能</h2><span class="en">Skills</span></div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <div class="sc-head">
+          <div class="sc-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v7c0 2 4 3 9 3s9-1 9-3V5"/><path d="M3 12v7c0 2 4 3 9 3s9-1 9-3v-7"/></svg></div>
+          <div class="sc-title">数据提取与处理</div>
+        </div>
+        <div class="sc-body">熟练编写 SQL 实现多表关联查询、数据提取与统计，掌握索引、视图、事务等能力，可高效支撑业务取数与数据清洗；掌握 Python 数据处理与分析；精通 Excel 函数、数据透视表等高级功能，可输出结构化 PPT 分析报告。</div>
+      </div>
+      <div class="skill-card">
+        <div class="sc-head">
+          <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+          <div class="sc-title">可视化与看板搭建</div>
+        </div>
+        <div class="sc-body">可独立完成观远、Tableau 可视化 BI 设计、业务仪表盘搭建与动态查询配置，实现核心指标的可视化监控与多维拆解。</div>
+      </div>
+      <div class="skill-card">
+        <div class="sc-head">
+          <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16l4-5 3 3 4-6"/><path d="M3 12h18"/></svg></div>
+          <div class="sc-title">统计分析建模</div>
+        </div>
+        <div class="sc-body">熟练使用 SPSS、Matlab 开展统计建模与数据挖掘，具备扎实的统计学理论基础，可支撑业务专项分析与价值挖掘。</div>
+      </div>
+      <div class="skill-card">
+        <div class="sc-head">
+          <div class="sc-icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><path d="M9 11h6"/><path d="M9 15h6"/></svg></div>
+          <div class="sc-title">AI 提效探索</div>
+        </div>
+        <div class="sc-body">关注 AI 自动化与 Agent 技术落地，主动探索大模型与智能 Agent 在数据处理、分析场景的应用，致力于通过自动化手段为业务分析提效。</div>
+      </div>
+    </div>
+    <div class="skill-cert">证书资质：大学英语六级（CET-6）、全国计算机二级</div>
+  </div>
+</section>
+
+<!-- 过渡分隔线 -->
+<svg class="section-divider" viewBox="0 0 1080 56" preserveAspectRatio="none" aria-hidden="true">
+  <path class="shadow" d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+  <path class="dash"  d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+</svg>
+
+<!-- AWARDS -->
+<section id="awards" class="bg-white">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-idx">06</span><h2>获奖与证书</h2><span class="en">Awards & Certificates</span></div>
+    <div class="award-grid">
+      <div class="award"><div class="medal"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/></svg></div><div><div class="t">江苏省优秀学生干部</div><div class="s">省级荣誉</div></div></div>
+      <div class="award"><div class="medal"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 17l-6.5 3 2-7L2 9h7z"/></svg></div><div><div class="t">研究生奖学金</div><div class="s">南京邮电大学</div></div></div>
+      <div class="award"><div class="medal"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 17l-6.5 3 2-7L2 9h7z"/></svg></div><div><div class="t">人民奖学金（3 次）</div><div class="s">江苏科技大学</div></div></div>
+      <div class="award"><div class="medal"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16l4-5 3 3 4-6"/></svg></div><div><div class="t">校三好学生</div><div class="s">江苏科技大学</div></div></div>
+      <div class="award"><div class="medal"><svg viewBox="0 0 24 24"><path d="M22 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="t">镇江市暑期社会实践先进个人</div><div class="s">市级荣誉</div></div></div>
+      <div class="award"><div class="medal"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg></div><div><div class="t">校优秀毕业生</div><div class="s">江苏科技大学</div></div></div>
+      <div class="award"><div class="medal"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" opacity="0"/><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><div><div class="t">全国计算机二级</div><div class="s">证书</div></div></div>
+      <div class="award"><div class="medal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div><div class="t">CET-6 英语六级</div><div class="s">证书</div></div></div>
+      <div class="award"><div class="medal"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div><div class="t">优秀共青团员 / 优秀志愿者</div><div class="s">荣誉</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 过渡分隔线 -->
+<svg class="section-divider" viewBox="0 0 1080 56" preserveAspectRatio="none" aria-hidden="true">
+  <path class="shadow" d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+  <path class="dash"  d="M0 44 L120 30 L240 38 L360 16 L480 28 L600 10 L720 24 L840 14 L960 30 L1080 20"/>
+</svg>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="wrap">
+    <div class="contact-card">
+      <h2>期待与您进一步交流</h2>
+      <p>如需简历原件或进一步了解我的项目细节，欢迎随时联系。</p>
+      <div class="contact-grid">
+        <a href="mailto:15203554559@163.com">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <span class="k">邮箱</span><span class="v">15203554559@163.com</span>
+        </a>
+        <a href="tel:15203554559">
+          <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+          <span class="k">电话</span><span class="v">152 0355 4559</span>
+        </a>
+        <div class="ci">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="k">所在地</span><span class="v">江苏 · 南京</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2027 张文盛 · 数据分析师求职主页 · 基于南京邮电大学应用统计学硕士背景定制</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+</body>
+</html>
